@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RazeForge — Official Store</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #14161f;
+      --border: #2a2e3f;
+      --ember: #ff4d1a;
+      --ember-glow: rgba(255, 77, 26, 0.45);
+      --gold: #ffb800;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, #1b1520 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .forge-panel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-top: 4px solid var(--ember);
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 77, 26, 0.12);
+    }
+
+    .brand-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-shadow: 0 0 12px var(--ember-glow);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #ffffff 20%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nah {
+      display: inline-block;
+      color: var(--ember);
+      -webkit-text-fill-color: var(--ember);
+      text-shadow: 0 0 18px var(--ember-glow);
+    }
+
+    p.subtext {
+      font-size: 1.25rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    p.subtext strong { color: var(--gold); font-weight: 700; }
+
+    .pay-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pay-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 14px 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .pay-btn:hover { transform: translateY(-3px); filter: brightness(1.12); }
+
+    .toenail { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+    .fart    { background: linear-gradient(135deg, #16a34a, #14532d); }
+    .belly   { background: linear-gradient(135deg, #ea580c, #9a3412); }
+    .pigeon  { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
+
+    .back-btn {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0b0c10;
+      background: linear-gradient(90deg, var(--ember), var(--gold));
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 0 20px var(--ember-glow);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .overlay.active { display: flex; }
+
+    .reader-stage {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-reader {
+      width: 280px;
+      height: 90px;
+      background: #1f2430;
+      border: 3px solid #3f475e;
+      border-radius: 14px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reader-slot {
+      width: 250px;
+      height: 8px;
+      background: #07080b;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .reader-screen {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: #4ade80;
+      background: #09150e;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #166534;
+      letter-spacing: 0.1em;
+    }
+
+    .reader-screen.declined {
+      color: #ff3b30;
+      background: #240909;
+      border-color: #991b1b;
+      font-weight: 900;
+      animation: shake 0.35s ease;
+    }
+    .swipe-card {
+      width: 210px;
+      height: 125px;
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      position: absolute;
+      top: -10px;
+      left: -180px;
+      z-index: 2;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+
+    .swipe-card.animate-swipe {
+      animation: cardSlide 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    .card-strip { height: 20px; background: #111; margin: 0 -14px; }
+
+    @keyframes cardSlide {
+      0%   { opacity: 0; transform: translateX(0) translateY(-30px) scale(0.9); }
+      20%  { opacity: 1; transform: translateX(150px) translateY(0) scale(1); }
+      80%  { opacity: 1; transform: translateX(340px) translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateX(480px) translateY(20px) scale(0.95); }
+    }
+
+    .apple-sheet {
+      position: fixed;
+      bottom: -400px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(400px, 94vw);
+      background: #1c1c1e;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      border-radius: 22px 22px 0 0;
+      padding: 22px 22px 30px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
+      z-index: 1005;
+      transition: bottom 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top: 1px solid #38383a;
+    }
+
+    .apple-sheet.show { bottom: 0; }
+
+    .apple-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2c2c2e;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .apple-logo { font-weight: 700; font-size: 1.15rem; }
+    .apple-row { display: flex; justify-content: space-between; font-size: 0.92rem; color: #aeaeb2; margin-bottom: 10px; }
+    .apple-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; border-top: 1px solid #2c2c2e; padding-top: 12px; margin: 8px 0 20px; }
+    .apple-confirm-box { text-align: center; }
+    .apple-confirm-label { font-size: 0.95rem; font-weight: 600; color: #e5e5ea; margin-bottom: 12px; }
+
+    .apple-yes-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #0a84ff;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .apple-yes-btn.auto-pressed {
+      transform: scale(0.94);
+      background: #0060df;
+      box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.35);
+    }
+
+    .declined-banner {
+      display: none;
+      margin-top: 22px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ff3b30;
+      text-shadow: 0 0 20px rgba(255, 59, 48, 0.8);
+      animation: shake 0.4s ease;
+    }
+
+    .scammed-box {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      animation: slamIn 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+    }
+
+    .scammed-text {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--gold);
+      text-shadow: 0 0 25px rgba(255, 184, 0, 0.85), 0 4px 0 #991b1b;
+      margin-bottom: 20px;
+    }
+
+    .retry-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 2px solid var(--ember);
+      background: #14161f;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+
+    @keyframes slamIn {
+      0%   { opacity: 0; transform: scale(2.4) rotate(-6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="forge-panel">
+    <div class="brand-tag">⚡ RazeForge Armory ⚡</div>
+    <h1>You expected something to be here? <span class="nah">Nah!</span></h1>
+    <p class="subtext">
+      Support <strong>RazeForge</strong> instead — and pick one of our totally legitimate money options below to pay your 10 easy payments of $9.99 (+ $349 shipping):
+    </p>
+
+    <div class="pay-label">Accepted Payment Methods</div>
+    <div class="pay-grid">
+      <button class="pay-btn toenail" onclick="startScamSequence('ToenailRemit', 'linear-gradient(135deg, #7c3aed, #4c1d95)', '🦶')">🦶 ToenailRemit</button>
+      <button class="pay-btn fart" onclick="startScamSequence('FartXpress', 'linear-gradient(135deg, #16a34a, #14532d)', '💨')">💨 FartXpress</button>
+      <button class="pay-btn belly" onclick="startScamSequence('BellybuttonCard', 'linear-gradient(135deg, #ea580c, #9a3412)', '🌀')">🌀 BellybuttonCard</button>
+      <button class="pay-btn pigeon" onclick="startScamSequence('PigeonPay', 'linear-gradient(135deg, #0284c7, #1e3a8a)', '🐦')">🐦 PigeonPay</button>
+    </div>
+
+    <a href="/" class="back-btn">⚔️ Back to RazeForge</a>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="reader-stage">
+      <div class="swipe-card" id="swipeCard">
+        <div id="cardTitle" style="font-size:0.85rem;font-weight:900;">CARD</div>
+        <div class="card-strip"></div>
+        <div style="font-size:0.65rem;opacity:0.8;">6766 •••• •••• 4209</div>
+      </div>
+      <div class="card-reader">
+        <div class="reader-slot"></div>
+        <div class="reader-screen" id="readerScreen">SWIPING CARD...</div>
+      </div>
+    </div>
+
+    <div class="declined-banner" id="declinedBanner">❌ TRANSACTION DECLINED ❌</div>
+
+    <div class="scammed-box" id="scammedBox">
+      <div class="scammed-text">GET SCAMMED BUDDY</div>
+      <button class="retry-btn" onclick="resetOverlay()">Try Another Card</button>
+    </div>
+  </div>
+
+  <div class="apple-sheet" id="appleSheet">
+    <div class="apple-header">
+      <span class="apple-logo"> Pay</span>
+      <span style="color:#0a84ff;font-size:0.9rem;" onclick="resetOverlay()">Cancel</span>
+    </div>
+    <div class="apple-row"><span>CARD</span><span id="appleCardName" style="color:#fff;">ToenailRemit (•••• 4209)</span></div>
+    <div class="apple-row"><span>SHIPPING & HANDLING</span><span style="color:#fff;">$349.00</span></div>
+    <div class="apple-total"><span>PAY RAZEFORGE</span><span>$448.90</span></div>
+    <div class="apple-confirm-box">
+      <div class="apple-confirm-label">Confirm Payment</div>
+      <button class="apple-yes-btn" id="appleYesBtn">Yes</button>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+
+    function playDeclineBeep() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.65);
+      } catch (e) {}
+    }
+
+    function startScamSequence(name, gradient, emoji) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const overlay = document.getElementById("overlay");
+      const swipeCard = document.getElementById("swipeCard");
+      const cardTitle = document.getElementById("cardTitle");
+      const readerScreen = document.getElementById("readerScreen");
+      const appleSheet = document.getElementById("appleSheet");
+      const appleCardName = document.getElementById("appleCardName");
+      const appleYesBtn = document.getElementById("appleYesBtn");
+      const declinedBanner = document.getElementById("declinedBanner");
+      const scammedBox = document.getElementById("scammedBox");
+
+      declinedBanner.style.display = "none";
+      scammedBox.style.display = "none";
+      appleSheet.classList.remove("show");
+      appleYesBtn.classList.remove("auto-pressed");
+      appleYesBtn.textContent = "Yes";
+      readerScreen.className = "reader-screen";
+      readerScreen.textContent = "SWIPING CARD...";
+
+      swipeCard.style.background = gradient;
+      cardTitle.textContent = `${emoji} ${name}`;
+      appleCardName.textContent = `${name} (•••• 4209)`;
+
+      overlay.classList.add("active");
+      swipeCard.classList.remove("animate-swipe");
+      void swipeCard.offsetWidth;
+      swipeCard.classList.add("animate-swipe");
+
+      setTimeout(() => {
+        readerScreen.textContent = "AWAITING CONFIRMATION...";
+        appleSheet.classList.add("show");
+      }, 1500);
+
+      setTimeout(() => {
+        appleYesBtn.classList.add("auto-pressed");
+        appleYesBtn.textContent = "✓ Processing...";
+      }, 2800);
+
+      setTimeout(() => {
+        appleSheet.classList.remove("show");
+        readerScreen.className = "reader-screen declined";
+        readerScreen.textContent = "DECLINED";
+        declinedBanner.style.display = "block";
+        playDeclineBeep();
+      }, 3600);
+
+      setTimeout(() => {
+        scammedBox.style.display = "block";
+      }, 4500);
+    }
+
+    function resetOverlay() {
+      document.getElementById("overlay").classList.remove("active");
+      document.getElementById("appleSheet").classList.remove("show");
+    }
+  </script>
+</body>
+</html>
+
