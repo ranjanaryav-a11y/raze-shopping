@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RazeForge — Official Store</title>
+  <title>Raze Shopping — Official RazeForge Armory</title>
+  <meta name="description" content="Raze Shopping — Support RazeForge instead! Pay with ToenailRemit, FartXpress, BellybuttonCard, or PigeonPay." />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -97,7 +98,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     .pay-btn {
@@ -119,22 +120,6 @@
     .fart    { background: linear-gradient(135deg, #16a34a, #14532d); }
     .belly   { background: linear-gradient(135deg, #ea580c, #9a3412); }
     .pigeon  { background: linear-gradient(135deg, #0284c7, #1e3a8a); }
-
-    .back-btn {
-      display: inline-block;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #0b0c10;
-      background: linear-gradient(90deg, var(--ember), var(--gold));
-      padding: 14px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      box-shadow: 0 0 20px var(--ember-glow);
-    }
-
     .overlay {
       position: fixed;
       inset: 0;
@@ -201,6 +186,7 @@
       font-weight: 900;
       animation: shake 0.35s ease;
     }
+
     .swipe-card {
       width: 210px;
       height: 125px;
@@ -224,6 +210,19 @@
     }
 
     .card-strip { height: 20px; background: #111; margin: 0 -14px; }
+
+    .mc-note {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .mc-note span {
+      color: #4ade80;
+      font-weight: 700;
+      font-style: normal;
+    }
 
     @keyframes cardSlide {
       0%   { opacity: 0; transform: translateX(0) translateY(-30px) scale(0.9); }
@@ -250,16 +249,7 @@
     }
 
     .apple-sheet.show { bottom: 0; }
-
-    .apple-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #2c2c2e;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
+    .apple-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c2e; padding-bottom: 12px; margin-bottom: 16px; }
     .apple-logo { font-weight: 700; font-size: 1.15rem; }
     .apple-row { display: flex; justify-content: space-between; font-size: 0.92rem; color: #aeaeb2; margin-bottom: 10px; }
     .apple-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; border-top: 1px solid #2c2c2e; padding-top: 12px; margin: 8px 0 20px; }
@@ -342,10 +332,10 @@
     <div class="brand-tag">⚡ RazeForge Armory ⚡</div>
     <h1>You expected something to be here? <span class="nah">Nah!</span></h1>
     <p class="subtext">
-      Support <strong>RazeForge</strong> instead — and pick one of our totally legitimate money options below to pay your 10 easy payments of $9.99 (+ $349 shipping):
+      Support <strong>RazeForge</strong> instead — and here are the money options you can use to pay your 10 easy payments of $9.99 (+ $349 shipping & handling):
     </p>
 
-    <div class="pay-label">Accepted Payment Methods</div>
+    <div class="pay-label">Select a Payment Option</div>
     <div class="pay-grid">
       <button class="pay-btn toenail" onclick="startScamSequence('ToenailRemit', 'linear-gradient(135deg, #7c3aed, #4c1d95)', '🦶')">🦶 ToenailRemit</button>
       <button class="pay-btn fart" onclick="startScamSequence('FartXpress', 'linear-gradient(135deg, #16a34a, #14532d)', '💨')">💨 FartXpress</button>
@@ -353,7 +343,7 @@
       <button class="pay-btn pigeon" onclick="startScamSequence('PigeonPay', 'linear-gradient(135deg, #0284c7, #1e3a8a)', '🐦')">🐦 PigeonPay</button>
     </div>
 
-    <a href="https://razeforge.ranjanaryav.workers.dev" class="back-btn">⚔️ Back to RazeForge</a>
+    <p class="mc-note">If you really want it, call the number on the <span>Minecraft phone</span>.</p>
   </div>
 
   <div class="overlay" id="overlay">
@@ -380,7 +370,7 @@
   <div class="apple-sheet" id="appleSheet">
     <div class="apple-header">
       <span class="apple-logo"> Pay</span>
-      <span style="color:#0a84ff;font-size:0.9rem;" onclick="resetOverlay()">Cancel</span>
+      <span style="color:#0a84ff;font-size:0.9rem;cursor:pointer;" onclick="resetOverlay()">Cancel</span>
     </div>
     <div class="apple-row"><span>CARD</span><span id="appleCardName" style="color:#fff;">ToenailRemit (•••• 4209)</span></div>
     <div class="apple-row"><span>SHIPPING & HANDLING</span><span style="color:#fff;">$349.00</span></div>
@@ -401,12 +391,12 @@
         const gain = audioCtx.createGain();
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(320, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.65);
+        gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.7);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.65);
+        osc.stop(audioCtx.currentTime + 0.7);
       } catch (e) {}
     }
 
@@ -471,4 +461,3 @@
   </script>
 </body>
 </html>
-
